@@ -88,7 +88,7 @@ VitepressTheme 是曦寒各文档站共用的 VitePress 主题，npm 包名 `@xi
 - **服务端渲染**：组件在模块顶层与 `setup` 同步阶段不碰 `window`、`document`、`localStorage`，浏览器能力在 `onMounted` 之后判断；页面渲染前就要定的东西（如公告是否占位）经 `head` 里的内联脚本处理。
 - **本机存储**：键名一律 `xh-docs-` 前缀，组件经 `composables/promotions.ts` 的 `storage` 读写（存储不可用时静默按默认行为走），不直接碰 `localStorage`。
 - **网络**：主题只读运营数据（`promotions` 可关）与 GitHub 仓库的 Star 数，读不到时静默不显示，不阻塞页面。
-- **注释**：只写代码做什么，不写为什么这样设计、也不写任何参考项目名称；设计理由写进提交说明。
+- **注释**：只写代码做什么，不写为什么这样设计、也不写任何参考项目名称；设计理由需要留档时写进 PR 描述或文档，不写进提交信息。
 - **文档**：README 与更新日志不写使用主题的站点个数与依赖的具体版本号（安装说明里的精确 `vitepress` 版本除外）。
 
 ## 发版
@@ -113,6 +113,7 @@ VitepressTheme 是曦寒各文档站共用的 VitePress 主题，npm 包名 `@xi
 
 - 保留用户已有和无关改动；不要 reset、checkout 或清理它们。
 - 使用 Conventional Commits：`<type>: <中文说明>`，scope 可省；发版提交写 `build: v<版本>`。
+- 提交信息只写一行标题，不写正文。说明一句话讲这次改动的结果，不超过 40 个字（汉字、字母、数字、标点各算一个，末尾的 `（ADR-NNNN）` 不计）；不再用「：」「；」往下展开，不罗列文件、成员、取值与改前改后，不写测试数量与门禁结果，这些细节写进 `CHANGELOG.md` 或 PR 描述。细则见 `commit-msg` 技能。
 - 一项完整改动一个提交；提交前跑 `playground/` 的 `pnpm build` 与 `git diff --check`。
 - 不推送、不发布、不创建远程 PR，除非用户明确要求。
 
